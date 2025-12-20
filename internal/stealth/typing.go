@@ -47,3 +47,26 @@ func TypeHumanWithMistakes(page *rod.Page, selector string, text string) {
 		}
 	}
 }
+
+// TypeHumanContentEditable types into a contenteditable div
+func TypeHumanContentEditable(page *rod.Page, selector string, text string) {
+	el := page.MustElement(selector)
+	el.MustFocus()
+	HumanPause(200, 400)
+
+	// For contenteditable, use JavaScript to insert text character by character
+	for _, ch := range text {
+		page.MustEval(`(selector, char) => {
+			const el = document.querySelector(selector);
+			if (el) {
+				el.textContent += char;
+				el.dispatchEvent(new Event('input', { bubbles: true }));
+			}
+		}`, selector, string(ch))
+		randomKeyDelay()
+
+		if rand.Float64() < 0.08 {
+			time.Sleep(time.Duration(rand.Intn(400)+200) * time.Millisecond)
+		}
+	}
+}

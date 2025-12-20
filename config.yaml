@@ -1,0 +1,36 @@
+app:
+  environment: "dev"
+
+schedule:
+  start_hour: 0
+  end_hour: 24
+
+limits:
+  max_connections_per_day: 5
+  cooldown_seconds: 30
+
+browser:
+  headless: false
+  viewport_width: 1366
+  viewport_height: 768
+
+search:
+  keywords: "software engineer"
+  job_title: ""
+  company: ""
+  location: ""
+  max_pages: 1
+
+connection:
+  default_note: "Hi! I'd love to connect and learn more about your work."
+  max_note_length: 300
+
+messaging:
+  enabled: true
+  templates:
+    - "Hi {{name}}, thanks for connecting! I'd love to learn more about your experience in {{field}}."
+    - "Hello {{name}}, great to connect! Looking forward to staying in touch."
+  delay_hours: 24
+
+state:
+  db_path: "state.db"
